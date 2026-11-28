@@ -11,5 +11,13 @@ export function subtotal(items) {
  * @example total([{ price: 100, quantity: 1 }], 10) // 90
  */
 export function total(items, discountPercent = 0) {
-  return subtotal(items) - discountPercent;
+  return subtotal(items) * (1 - discountPercent / 100);
+}
+
+/**
+ * Formats an amount as a dollar string with two decimals.
+ * @example formatTotal(12.5) // "$12.50"
+ */
+export function formatTotal(amount) {
+  return `$${amount.toFixed(2)}`;
 }

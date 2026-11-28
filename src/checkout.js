@@ -7,5 +7,5 @@ import { total } from "./cart.js";
 export async function checkout(items, region) {
   const res = await fetch(`${process.env.PRICING_URL}/tax/${region}`);
   const { rate } = await res.json();
-  return { amount: total(items) * rate, region };
+  return { amount: total(items) * (1 + rate), region };
 }
